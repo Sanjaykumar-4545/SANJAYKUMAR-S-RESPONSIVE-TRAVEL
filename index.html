@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vagabond - Wander Wisely</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    /* Travel Aesthetic Vibrant Color System */
+    :root {
+      --travel-orange: #ff6b35;  /* Sunset Flare */
+      --travel-teal: #004e64;    /* Deep Abyssal Ocean */
+      --travel-aqua: #25a18e;    /* Tropical Coastal Tide */
+      --travel-sand: #f4f7f6;    /* Clean Pristine Beach Sand */
+      --travel-dark: #12262d;    /* Midnight Sky */
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--travel-sand);
+      color: var(--travel-dark);
+      overflow-x: hidden;
+    }
+
+    /* Navbar Customization */
+    .navbar-brand fw-bold {
+      color: var(--travel-teal);
+    }
+    .btn-nav-auth {
+      background-color: var(--travel-teal);
+      color: white;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .btn-nav-auth:hover {
+      background-color: var(--travel-aqua);
+      color: white;
+    }
+
+    /* Hero Section with Immersive Parallax Effect */
+    .hero-section {
+      background: linear-gradient(rgba(0, 78, 100, 0.65), rgba(18, 38, 45, 0.85)), 
+                  url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, var(--travel-orange) 0%, #e85d04 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      font-weight: 600;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 22px rgba(255, 107, 53, 0.6);
+      color: white;
+    }
+
+    /* Destination Cards UI */
+    .dest-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transition: all 0.4s ease;
+    }
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .dest-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: rgba(255, 107, 53, 0.9);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-weight: bold;
+    }
+
+    /* Feature Highlights */
+    .feature-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(37, 161, 142, 0.1);
+      color: var(--travel-aqua);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Auth Modal Specific Styles */
+    .modal-content {
+      border: none;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .modal-auth-header {
+      background: linear-gradient(rgba(0, 78, 100, 0.85), rgba(0, 78, 100, 0.95)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80') center center/cover;
+      color: white;
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .form-control {
+      background-color: var(--travel-sand);
+      border: 1px solid #dee2e6;
+    }
+    .form-control:focus {
+      border-color: var(--travel-aqua);
+      box-shadow: 0 0 0 0.25rem rgba(37, 161, 142, 0.25);
+    }
+    
+    /* Input Group Icon Alignment Hooks */
+    .input-group-text {
+      background-color: var(--travel-sand);
+      color: var(--travel-aqua);
+    }
+
+    /* Client side JavaScript dynamic validation classes */
+    .error-feedback {
+      font-size: 0.82rem;
+      color: #dc3545;
+      margin-top: 0.25rem;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    .is-invalid ~ .error-feedback {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= APPLICATION NAVIGATION BAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3 shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3 text-uppercase tracking-wider" href="#" style="color: var(--travel-teal);">
+        <i class="bi bi-compass-fill text-orange me-2" style="color: var(--travel-orange)"></i>Vagabond
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#features">Perks</a></li>
+          <li class="nav-item">
+            <button class="btn btn-nav-auth fw-bold" data-bs-toggle="modal" data-bs-target="#authModal" id="trigger-signin">
+              Sign In
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO LANDING COMPONENT ================= -->
+  <header class="hero-section">
+    <div class="container text-center text-lg-start">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge mb-3 px-3 py-2 rounded-pill text-uppercase tracking-widest dynamic-badge" style="background-color: var(--travel-aqua);">
+            ✨ Launching Summer 2026
+          </span>
+          <h1 class="display-3 fw-bold mb-3 tracking-tight">Escape the Ordinary.<br>Explore the Unmapped.</h1>
+          <p class="lead mb-4 opacity-90 max-w-xl">
+            Ditch the cookie-cutter tourist traps. Map curated eco-expeditions, unlock local home-stays, and track your global footprint in real time.
+          </p>
+          <button class="btn btn-cta btn-lg" data-bs-toggle="modal" data-bs-target="#authModal" id="trigger-signup">
+            Claim Your Passport <i class="bi bi-arrow-right-short ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= FEATURE HIGHLIGHTS SECTION ================= -->
+  <section id="features" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold display-5" style="color: var(--travel-teal)">Engineered for Modern Wanderers</h2>
+        <p class="text-muted">Everything you need to step off the beaten track safely.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-light h-100">
+            <div class="feature-icon-wrapper"><i class="bi bi-bezier2"></i></div>
+            <h4 class="fw-bold" style="color: var(--travel-teal)">Smart Matrix Routing</h4>
+            <p class="text-muted mb-0">Algorithms that combine local rail networks, micro-buses, and ferry paths for off-grid access.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-light h-100">
+            <div class="feature-icon-wrapper"><i class="bi bi-shield-check"></i></div>
+            <h4 class="fw-bold" style="color: var(--travel-teal)">Verified Eco-Stays</h4>
+            <p class="text-muted mb-0">Every listing audited to guarantee carbon offsets and direct wealth distribution to hosts.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-light h-100">
+            <div class="feature-icon-wrapper"><i class="bi bi-wallet2"></i></div>
+            <h4 class="fw-bold" style="color: var(--travel-teal)">Zero-Fee Exchange</h4>
+            <p class="text-muted mb-0">Transact instantly in micro-currencies without predatory dynamic currency conversion penalties.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESTINATIONS GALLERY ================= -->
+  <section id="destinations" class="py-5">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <h2 class="fw-bold display-6" style="color: var(--travel-teal)">Trending Operations</h2>
+          <p class="text-muted mb-0">High-demand itineraries configured by verified global pathfinders.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card dest-card position-relative h-100">
+            <span class="dest-badge">7 Days</span>
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Bali Eco Lodge" style="height: 240px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h5 class="fw-bold" style="color: var(--travel-teal)">Canggu Hidden Valleys</h5>
+              <p class="text-muted small">Volcanic ridge hikes, micro-grid sustainable lodges, and community kitchen immersions.</p>
+              <hr class="text-muted opacity-25">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-success">$640 <small class="text-muted fw-normal">/ person</small></span>
+                <span class="text-muted small"><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card dest-card position-relative h-100">
+            <span class="dest-badge">12 Days</span>
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Patagonia Wilderness" style="height: 240px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h5 class="fw-bold" style="color: var(--travel-teal)">Patagonia Outer Rim</h5>
+              <p class="text-muted small">Glacial alpine tracking routes mapped outside national park congestion zones.</p>
+              <hr class="text-muted opacity-25">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-success">$1,450 <small class="text-muted fw-normal">/ person</small></span>
+                <span class="text-muted small"><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4 col-sm-12">
+          <div class="card dest-card position-relative h-100">
+            <span class="dest-badge">5 Days</span>
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Kyoto Bamboo Forests" style="height: 240px; object-fit: cover;">
+            <div class="card-body p-4">
+              <h5 class="fw-bold" style="color: var(--travel-teal)">Kyoto Moss Gardens</h5>
+              <p class="text-muted small">Private access monastery sanctuary circuits, forest bathing workshops, and tea rituals.</p>
+              <hr class="text-muted opacity-25">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-success">$890 <small class="text-muted fw-normal">/ person</small></span>
+                <span class="text-muted small"><i class="bi bi-star-fill text-warning"></i> 5.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE AUTH MODAL COMPONENT ================= -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        
+        <!-- Themed Header Context Block -->
+        <div class="modal-auth-header">
+          <div class="fs-1 mb-2" style="color: var(--travel-orange);"><i id="modal-icon" class="bi bi-compass-fill"></i></div>
+          <h3 id="modal-title" class="fw-bold mb-1">Welcome Explorer</h3>
+          <p id="modal-subtitle" class="mb-0 opacity-75 small">Access protected cross-border itineraries</p>
+        </div>
+
+        <div class="modal-body p-4">
+          
+          <!-- ================= LAYER 1: SIGN IN ================= -->
+          <form id="signin-form" novalidate autocomplete="off">
+            <div class="mb-3">
+              <label for="si-email" class="form-label small fw-bold text-uppercase">Email Field</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="si-email" placeholder="name@domain.com" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> Must be a structured valid email layout.</div>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label for="si-password" class="form-label small fw-bold text-uppercase">Security Key</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                <input type="password" class="form-control" id="si-password" placeholder="••••••••" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> This input value cannot be blank.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-cta w-100 mb-3 py-2.5">Authenticate Device <i class="bi bi-unlock-fill ms-1"></i></button>
+            <div class="text-center">
+              <p class="text-muted small mb-0">New to Vagabond? <a href="#" class="fw-bold" style="color: var(--travel-orange); text-decoration: none;" id="toggle-to-signup">Create Account</a></p>
+            </div>
+          </form>
+
+          <!-- ================= LAYER 2: SIGN UP ================= -->
+          <form id="signup-form" class="d-none" novalidate autocomplete="off">
+            <div class="mb-3">
+              <label for="su-name" class="form-label small fw-bold text-uppercase">Full Identity Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" id="su-name" placeholder="Johnathan Doe" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> Field must contain 3 or more characters.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="su-email" class="form-label small fw-bold text-uppercase">Preferred Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="su-email" placeholder="explorer@domain.com" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> Enter a verified external email address.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="su-password" class="form-label small fw-bold text-uppercase">New Password Matrix</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                <input type="password" class="form-control" id="su-password" placeholder="Minimum 6 array characters" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> Strength metrics require 6+ characters.</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="su-confirm" class="form-label small fw-bold text-uppercase">Match Integrity Check</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-patch-check"></i></span>
+                <input type="password" class="form-control" id="su-confirm" placeholder="Repeat identical values" required>
+                <div class="error-feedback"><i class="bi bi-exclamation-circle-fill"></i> Form fields fail mismatch comparison.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-cta w-100 mb-3 py-2.5" style="background: linear-gradient(135deg, var(--travel-aqua) 0%, var(--travel-teal) 100%); box-shadow: 0 4px 15px rgba(37, 161, 142, 0.3);">
+              Initialize Explorer Registry <i class="bi bi-globe2 ms-1"></i>
+            </button>
+            <div class="text-center">
+              <p class="text-muted small mb-0">Registered Voyager? <a href="#" class="fw-bold" style="color: var(--travel-orange); text-decoration: none;" id="toggle-to-signin">Return to Sign In</a></p>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APP FOOTER STRUCTURE ================= -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p class="mb-1 small opacity-75">&copy; 2026 Vagabond Network Technologies Inc. All rights reserved.</p>
+      <p class="mb-0 small text-muted">Designed for sovereign pathfinders exploring globally with low structural overhead footprints.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JavaScript Bundle Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Form Context Swapping & Form Validation Script Engines -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Form structural elements DOM targets
+      const signinForm = document.getElementById("signin-form");
+      const signupForm = document.getElementById("signup-form");
+      const modalTitle = document.getElementById("modal-title");
+      const modalSubtitle = document.getElementById("modal-subtitle");
+      const modalIcon = document.getElementById("modal-icon");
+
+      // Action routing click switches
+      const toggleToSignup = document.getElementById("toggle-to-signup");
+      const toggleToSignin = document.getElementById("toggle-to-signin");
+      const triggerSignin = document.getElementById("trigger-signin");
+      const triggerSignup = document.getElementById("trigger-signup");
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      // --- Context Toggling Dynamic Handlers ---
+      function renderSignupContext() {
+        signinForm.classList.add("d-none");
+        signupForm.classList.remove("d-none");
+        modalTitle.textContent = "Create Profile";
+        modalSubtitle.textContent = "Unlock decentralized routing privileges instantly";
+        modalIcon.className = "bi bi-luggage-fill";
+        resetValidationState();
+      }
+
+      function renderSigninContext() {
+        signupForm.classList.add("d-none");
+        signinForm.classList.remove("d-none");
+        modalTitle.textContent = "Welcome Explorer";
+        modalSubtitle.textContent = "Access protected cross-border itineraries";
+        modalIcon.className = "bi bi-compass-fill";
+        resetValidationState();
+      }
+
+      toggleToSignup.addEventListener("click", (e) => { e.preventDefault(); renderSignupContext(); });
+      toggleToSignin.addEventListener("click", (e) => { e.preventDefault(); renderSigninContext(); });
+      triggerSignin.addEventListener("click", renderSigninContext);
+      triggerSignup.addEventListener("click", renderSignupContext);
+
+      function resetValidationState() {
+        signinForm.reset();
+        signupForm.reset();
+        document.querySelectorAll(".form-control").forEach(field => field.classList.remove("is-invalid", "is-valid"));
+      }
+
+      // --- Dynamic Validation State Mutation Handlers ---
+      function invalidateField(element) {
+        element.classList.remove("is-valid");
+        element.classList.add("is-invalid");
+        return false;
+      }
+
+      function validateField(element) {
+        element.classList.remove("is-invalid");
+        element.classList.add("is-valid");
+        return true;
+      }
+
+      // --- Sign In Evaluation Rules ---
+      signinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let passStatus = true;
+
+        const emailInput = document.getElementById("si-email");
+        const passInput = document.getElementById("si-password");
+
+        if (!emailPattern.test(emailInput.value.trim())) passStatus = invalidateField(emailInput);
+        else validateField(emailInput);
+
+        if (passInput.value.trim() === "") passStatus = invalidateField(passInput);
+        else validateField(passInput);
+
+        if (passStatus) {
+          alert("✈️ Network Authentication Confirmed. Synchronizing localized flight structures...");
+          bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        }
+      });
+
+      // --- Sign Up Evaluation Rules ---
+      signupForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let passStatus = true;
+
+        const nameNode = document.getElementById("su-name");
+        const emailNode = document.getElementById("su-email");
+        const passNode = document.getElementById("su-password");
+        const confirmNode = document.getElementById("su-confirm");
+
+        if (nameNode.value.trim().length < 3) passStatus = invalidateField(nameNode);
+        else validateField(nameNode);
+
+        if (!emailPattern.test(emailNode.value.trim())) passStatus = invalidateField(emailNode);
+        else validateField(emailNode);
+
+        if (passNode.value.length < 6) passStatus = invalidateField(passNode);
+        else validateField(passNode);
+
+        if (confirmNode.value !== passNode.value || confirmNode.value.trim() === "") {
+          passStatus = invalidateField(confirmNode);
+        } else {
+          validateField(confirmNode);
+        }
+
+        if (passStatus) {
+          alert("🌍 Vault Node Registry Complete. Welcome to Vagabond network infrastructure.");
+          bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
